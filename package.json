@@ -57,6 +57,14 @@
     },
     "@npmcli/package-json": {
       "glob": "^14.0.3"
+    },
+    "tar": "^8.1.8",
+    "css-what": "^8.1.0",
+    "@tufjs/models": {
+      "minimatch": "^11.0.13"
+    },
+    "ignore-walk": {
+      "minimatch": "^11.0.13"
     }
   }
 }
