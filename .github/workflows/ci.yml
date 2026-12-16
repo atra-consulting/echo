@@ -40,7 +40,7 @@ jobs:
         run: npm run build
 
       - name: 'Test'
-        run: npx ng test --watch=false --browsers=ChromeHeadless
+        run: npx ng test --watch=false
 
       - name: 'Build backend'
         run: npm run build:server

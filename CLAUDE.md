@@ -19,8 +19,8 @@ The tool gives no legal advice. The README and the UI carry a "keine Rechtsberat
 - **Install**: `npm ci`
 - **Dev server**: `ng dev` or `npm run dev` (serves at localhost:4200, auto-reloads on changes). The UI needs the backend: run `npm run build:server && npm run start:server` (127.0.0.1:8081) in a second terminal; `proxy.conf.json` forwards `/api` and `/mcp` to it.
 - **Build**: `ng build` (outputs to `dist/zeugnisgenerator/browser`). The initial bundle exceeds the 1 MB budget and triggers a warning (known and accepted); do not raise the budgets.
-- **Run tests**: `ng test` (Karma + Jasmine, watch mode in Chrome); single run: `ng test --watch=false --browsers=ChromeHeadless`
-- **Run single test**: `ng test --watch=false --browsers=ChromeHeadless --include='src/app/path-to-component/**/*.spec.ts'` (quote the glob, zsh aborts on an unquoted one)
+- **Run tests**: `ng test` (Vitest via `@angular/build:unit-test`, jsdom, watch mode); single run: `ng test --watch=false`
+- **Run single test**: `ng test --watch=false --include='src/app/path-to-component/**/*.spec.ts'` (quote the glob, zsh aborts on an unquoted one)
 - **Static serve**: `npm start` (uses `serve` on port 8080; static files only, without the backend the UI loads no text modules)
 - **Backend**: `npm run build:server` (type check with `server/tsconfig.json`, esbuild bundle to `dist/server/main.cjs`, plus `dist/server/node_modules` with the external `@google-cloud/firestore` and its dependencies from the lockfile), `npm run test:server` (node:test specs in `server/**/*.spec.ts`, bundled to `dist/server-test`; the Firestore contract test runs only with `FIRESTORE_EMULATOR_HOST` set), `npm run start:server` (127.0.0.1:8081; drafts and MCP off by default)
 - **Production-like local run**: `docker compose up --build` (web/nginx on 127.0.0.1:8080, backend in the same network namespace, Firestore emulator, dev user and a marked dev key; `MCP_AUTH=none docker compose up --build` enables `/mcp` for the dev user; the backend listens on all interfaces like on Cloud Run and the healthcheck calls `/api/health` with the container IP as Host)

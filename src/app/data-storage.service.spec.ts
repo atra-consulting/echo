@@ -38,7 +38,7 @@ describe('DataStorageService', () => {
     });
 
     it('reports a failed request instead of throwing', () => {
-        spyOn(console, 'error');
+        vi.spyOn(console, 'error');
         let completed = false;
         service.loadTextModules().subscribe({ complete: () => (completed = true) });
 
@@ -46,8 +46,8 @@ describe('DataStorageService', () => {
             status: 503,
             statusText: 'Service Unavailable',
         });
-        expect(service.textModulesError).toBeTrue();
-        expect(completed).toBeTrue();
+        expect(service.textModulesError).toBe(true);
+        expect(completed).toBe(true);
     });
 
     it('converts the state into a draft of the API and carries selections over to another variant', () => {

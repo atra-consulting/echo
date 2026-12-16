@@ -14,7 +14,7 @@ Danke für dein Interesse! Der Zeugnisgenerator ist ein Werkzeug von atra.consul
 
 ## Lokal einrichten
 
-Du brauchst Node.js 26 und für die Tests Google Chrome.
+Du brauchst Node.js 26. Die Tests laufen mit Vitest in jsdom, einen Browser brauchst du dafür nicht.
 
 ```bash
 npm ci
@@ -26,7 +26,7 @@ Die App läuft dann unter http://localhost:4200/.
 ## Tests und Build
 
 ```bash
-npx ng test --watch=false --browsers=ChromeHeadless
+npx ng test --watch=false
 npm run build
 ```
 
