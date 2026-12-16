@@ -89,7 +89,6 @@ zum Schluss und kopiere oder exportiere ihn direkt danach.
 |-------------------|------------------|-----------------------------------------------|
 | **Node.js**       | 26               | Abhängigkeiten installieren, bauen, starten   |
 | **npm**           | 11               | wird mit Node.js installiert                  |
-| **Google Chrome** | aktuell          | Unit-Tests mit Karma                          |
 | **Docker**        | optional         | Container bauen und mit Compose starten       |
 
 ---
@@ -119,8 +118,8 @@ npm run dev
 | Befehl                                                | Zweck                                                  |
 |-------------------------------------------------------|--------------------------------------------------------|
 | `npm run dev`                                         | Dev-Server auf http://localhost:4200/ mit Live-Reload  |
-| `npm test`                                            | Unit-Tests im Watch-Modus, öffnet Chrome               |
-| `npx ng test --watch=false --browsers=ChromeHeadless` | Unit-Tests einmal ohne Browserfenster                  |
+| `npm test`                                            | Unit-Tests (Vitest) im Watch-Modus                     |
+| `npx ng test --watch=false`                           | Unit-Tests einmal, ohne Watch-Modus                    |
 | `npm run build`                                       | Produktions-Build nach `dist/zeugnisgenerator/browser` |
 | `npm start`                                           | liefert nur den Build auf http://localhost:8080/ aus   |
 | `npm run build:server`                                | Backend prüfen und nach `dist/server` bündeln          |
@@ -129,7 +128,7 @@ npm run dev
 | `docker compose up --build`                           | Web-App und Backend wie in Produktion, Port 8080       |
 
 Einzelne Tests startest du mit `--include`, zum Beispiel
-`npx ng test --watch=false --browsers=ChromeHeadless --include='src/app/user-input/**/*.spec.ts'`.
+`npx ng test --watch=false --include='src/app/user-input/**/*.spec.ts'`.
 
 Nach Änderungen am Backend baust du es mit `npm run build:server` neu und startest es neu; einen Watch-Modus hat es
 nicht. `npm start` liefert nur die statischen Dateien aus, ohne Backend lädt die App keine Textbausteine.
@@ -631,7 +630,7 @@ oder selbst betreibst, bringst du eigene Textbausteine im selben Format mit.
 |----------------------|------------------------------------------------------------------------------|
 | **Frontend**         | Angular 21 (Standalone Components, OnPush) · Angular Material 21 (M3) · SCSS |
 | **Sprache**          | TypeScript 5.9 im Strict Mode                                                |
-| **Tests**            | Karma · Jasmine                                                              |
+| **Tests**            | Vitest (jsdom) über `@angular/build:unit-test`                               |
 | **Build**            | Angular CLI mit `@angular/build`                                             |
 | **Auslieferung**     | nginx (unprivilegiert) als Ingress · Cloud Run mit zwei Containern           |
 | **Google-Anbindung** | Google Identity Services · REST-APIs von Docs, Sheets und Drive              |

@@ -90,29 +90,18 @@
           }
         },
         "test": {
-          "builder": "@angular/build:karma",
+          "builder": "@angular/build:unit-test",
           "options": {
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing"
-            ],
+            "buildTarget": "zeugnisgenerator:build:development",
             "tsConfig": "tsconfig.spec.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              "src/favicon.ico",
-              {
-                "glob": "**/*",
-                "input": "src/assets",
-                "output": "assets",
-                "ignore": [
-                  "data_*.json"
-                ]
-              }
-            ],
-            "styles": [
-              "src/styles.scss"
-            ],
-            "scripts": []
+            "setupFiles": [
+              "src/test-setup.ts"
+            ]
+          },
+          "configurations": {
+            "ci": {
+              "watch": false
+            }
           }
         }
       }
