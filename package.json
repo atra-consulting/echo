@@ -44,7 +44,7 @@
     "esbuild": "^0.28.1",
     "jsdom": "^31.3.0",
     "typescript": "~5.9.3",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   },
   "//overrides": "Nur fuer Sicherheitsluecken, die kein Update des Elternpakets schliesst. Die Eltern sind Teile von @angular/cli 21 bzw. @angular/build 21 (tar, glob, minimatch, css-what ueber node-gyp, pacote, cacache, ignore-walk, @tufjs/models, beasties, css-select); npm audit nennt als Behebung @angular/cli 22.3.1, also einen Major-Sprung. Entfernen, sobald auf Angular 22 aktualisiert ist (dann ziehen die Eltern die gepatchten Versionen selbst). Zusaetzlich semver (GHSA-rfgr-cjwv-66j6, ReDoS beim Parsen von Bereichen, 7.0.0 bis 7.8.5): @angular/cli 21 und @angular/build 21 pinnen semver exakt auf 7.7.4, die gepatchte 7.8.6 (gleiche Hauptversion) wird daher gezielt nur fuer diese beiden Eltern erzwungen. Der Override unter @angular/build wuerde sonst auch @babel/core und @babel/helper-compilation-targets (semver ^6.3.1) auf 7 zwingen; diese bleiben mit eigenem Override auf der gepatchten 6.3.2. beasties: @angular/build 21 pinnt 0.4.1, das ueber css-select 6 und htmlparser2 10 domutils 3 zieht (GHSA-42h4-gpjh-8xhf u. a., behoben ab 4.1.0); beasties 0.5 verlangt css-select 7 und htmlparser2 12 und damit domutils 4.1.",
   "overrides": {
